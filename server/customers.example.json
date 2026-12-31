@@ -1,0 +1,7 @@
+{
+  "customers": [
+    { "no": "900001", "name": "고객A", "values": { "item1": "12", "item2": "10.5", "item3": "120" } },
+    { "no": "900002", "name": "고객B", "values": { "item1": "41.25", "item2": "9", "item3": "85" } },
+    { "no": "900003", "name": "고객C", "values": { "item1": "44", "item2": "", "item3": "100" } }
+  ]
+}

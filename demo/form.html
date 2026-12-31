@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>가짜 입력 화면</title>
+<style>
+  body { font-family: sans-serif; max-width: 480px; margin: 40px auto; }
+  label { display: block; margin: 12px 0; }
+  input { font-size: 16px; padding: 6px; width: 220px; }
+  section { display: none; }
+  body[data-step=basic] #basic, body[data-step=detail] #detail, body[data-step=done] #done { display: block; }
+</style>
+</head>
+<!--
+  시험용 화면이다. 실제 서비스의 화면을 본뜬 것이 아니다.
+  주소 뒤에 붙일 수 있는 값
+    ?late=300        값이 확정되기까지 걸리는 시간(1/1000초)
+    ?stuck=item2     아무리 넣어도 지워지는 칸
+    ?loses=item1     다음 칸을 채우면 지워지는 칸
+-->
+<body data-step="basic">
+<h1>가짜 입력 화면</h1>
+<section id="basic">
+  <label>고객번호 <input data-field="no"></label>
+  <label>이름 <input data-field="name"></label>
+  <button id="save">저장</button>
+</section>
+<section id="detail">
+  <label>항목 1 <input data-field="item1" class="num"></label>
+  <label>항목 2 <input data-field="item2" class="num"></label>
+  <label>항목 3 <input data-field="item3" class="num"></label>
+  <button id="confirm">확정</button>
+</section>
+<section id="done"><p>끝났습니다.</p></section>
+<script>
+const opt = new URLSearchParams(location.search);
+const late = Number(opt.get('late') || 100);
+window.clicks = { save: 0, confirm: 0 };
+
+document.querySelectorAll('input').forEach(el => el.addEventListener('change', () => {
+  const name = el.dataset.field, typed = el.value;
+  setTimeout(() => {
+    if (opt.get('stuck') === name) { el.value = ''; return; }
+    if (el.classList.contains('num') && typed !== '' && !isNaN(typed)) el.value = Number(typed).toFixed(2);
+    const lose = opt.get('loses');
+    if (lose && lose !== name) document.querySelector(`[data-field="${lose}"]`).value = '';
+  }, late);
+}));
+document.getElementById('save').addEventListener('click', () => { clicks.save++; document.body.dataset.step = 'detail'; });
+document.getElementById('confirm').addEventListener('click', () => { clicks.confirm++; document.body.dataset.step = 'done'; });
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# 설정, 등록 목록, 기록, 실제 고객 목록은 올리지 않는다
+.env
+server/data/
+server/customers*.json
+!server/customers.example.json
+*.db
+*.log
+*.exe
+*.tmp
+build/
+dist/
+__pycache__/
+.venv/
